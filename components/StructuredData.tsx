@@ -1,5 +1,5 @@
 import type { Article } from "@/data/articles";
-import { imageLibrary, indexPage, siteConfig, type SitePage } from "@/data/site";
+import { imageLibrary, siteConfig, venueFacts, type SitePage } from "@/data/site";
 
 type JsonLdNode = Record<string, unknown>;
 type BreadcrumbItem = {
@@ -87,12 +87,17 @@ export function SiteJsonLd() {
             "@id": venueId,
             name: siteConfig.displayName,
             url: absoluteUrl("/"),
-            description: indexPage.description,
-            foundingDate: "1996",
+            description: venueFacts.description,
+            foundingDate: venueFacts.foundingDate,
             email: siteConfig.email,
             telephone: siteConfig.phoneInternational,
             image: imageUrl(imageLibrary.hero.src),
             logo: imageUrl(siteConfig.brand.logo.src),
+            amenityFeature: venueFacts.features.map((feature) => ({
+              "@type": "LocationFeatureSpecification",
+              name: feature.name,
+              value: feature.value
+            })),
             address: {
               "@type": "PostalAddress",
               streetAddress: siteConfig.address.streetAddress,
@@ -140,6 +145,7 @@ export function PageJsonLd({
       name: title,
       description,
       inLanguage: "de-DE",
+      about: { "@id": absoluteUrl("/#venue") },
       isPartOf: {
         "@id": absoluteUrl("/#website")
       }

@@ -43,3 +43,6 @@ jobs:
 
       - name: Build
         run: npm run build
+
+      - name: SEO and GEO HTML audit
+        run: npm run audit:seo -- --start

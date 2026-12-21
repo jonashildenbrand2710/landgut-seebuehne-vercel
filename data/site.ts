@@ -124,9 +124,47 @@ export type SitePage = {
   primaryCta?: string;
   secondaryCta?: string;
   sections: PageSection[];
+  relatedLinks?: { href: string; label: string; description: string }[];
   faqs?: { question: string; answer: string }[];
   noindex?: boolean;
 };
+
+// Bereits öffentlich belegte Fakten. Keine geschätzten Kapazitäten, Preise oder
+// Zusagen ergänzen; HTML, JSON-LD und llms.txt verwenden diese gemeinsame Quelle.
+export const venueFacts = {
+  description:
+    "Das Landgut Seebühne ist eine familiengeführte Hochzeitslocation am See in Vestenbergsgreuth in Mittelfranken, Bayern. See, Garten und Landhaus bilden einen Ort für freie Trauung, Empfang und Hochzeitsfeier.",
+  foundingDate: "1996",
+  features: [
+    { name: "See und Garten", value: "Idyllischer See und rund 8.000 Quadratmeter Park" },
+    { name: "Exklusivität", value: "Eine Hochzeit pro Tag, keine Parallelveranstaltungen" },
+    { name: "Freie Trauung", value: "Freie Trauung am See oder auf dem Gelände möglich" },
+    { name: "Landhaus", value: "Innenbereiche für Dinner und Feier" }
+  ]
+};
+
+export const venueFaqs = [
+  {
+    question: "Wo liegt das Landgut Seebühne?",
+    answer: `Das Landgut Seebühne liegt in Vestenbergsgreuth in Mittelfranken, Bayern. Die Adresse lautet ${siteConfig.address.legal}. See, Garten und Landhaus gehören zur Hochzeitslocation.`
+  },
+  {
+    question: "Feiern mehrere Hochzeitsgesellschaften gleichzeitig auf dem Landgut?",
+    answer: "Nein. Auf dem Landgut Seebühne findet eine Hochzeit pro Tag statt. Es gibt keine Parallelveranstaltungen."
+  },
+  {
+    question: "Sind freie Trauung und Hochzeitsfeier am selben Ort möglich?",
+    answer: "Ja. Eine freie Trauung am See oder auf dem Gelände ist möglich. Empfang, Fotos, Dinner und Feier lassen sich anschließend auf dem Landgut verbinden. Die genaue Nutzung und den Ablauf klären wir mit euch persönlich."
+  },
+  {
+    question: "Wie planen wir eine Hochzeit am See bei Regen?",
+    answer: "Wetteroptionen werden früh in der Planung besprochen. Bei der Besichtigung klären wir, welche geschützten Bereiche zu eurer Gästezahl, zur Trauung und zum Tagesablauf passen."
+  },
+  {
+    question: "Können Hochzeitsgäste vor Ort übernachten?",
+    answer: "Es gibt Übernachtungsmöglichkeiten. Die aktuelle Verfügbarkeit und den passenden Rahmen für euch und eure Gäste klären wir persönlich; eine Zimmerbuchung ist damit noch nicht zugesagt."
+  }
+];
 
 export const indexPage = {
   slug: "",
@@ -225,6 +263,10 @@ export const sitePages: SitePage[] = [
         answer:
           "Ja, genau das ist einer der Vorteile eines Tagesortes: Trauung, Gratulation, Empfang und Fotos können ohne harten Bruch ineinander übergehen."
       }
+    ],
+    relatedLinks: [
+      { href: "/hochzeitsratgeber/freie-trauung-am-see", label: "Freie Trauung am See planen", description: "Was bei Trauplatz, Wegen und Ablauf wichtig ist." },
+      { href: "/hochzeitsratgeber/plan-b-regen-gartenhochzeit", label: "Plan B bei Regen", description: "Wetteroptionen für eine Hochzeit im Grünen früh mitdenken." }
     ]
   },
   {
@@ -232,7 +274,7 @@ export const sitePages: SitePage[] = [
     navTitle: "Location",
     title: "Hochzeitslocation in Franken: See, Garten und Landhaus",
     description:
-      "See, Garten, Landhaus und Außenbereiche: Das Landgut Seebühne als Hochzeitslocation für einen ganzen Tag in Mittelfranken.",
+      "Hochzeitslocation am See in Vestenbergsgreuth, Mittelfranken: See, Garten und Landhaus, eine Hochzeit pro Tag. Lernt das Landgut bei einer Besichtigung kennen.",
     heroEyebrow: "Location",
     heroTitle: "Hochzeitslocation am See in Mittelfranken für einen ganzen Hochzeitstag.",
     heroText:
@@ -241,6 +283,12 @@ export const sitePages: SitePage[] = [
     primaryCta: "Besichtigungstermin buchen",
     secondaryCta: "Hochzeitsmappe ansehen",
     sections: [
+      {
+        eyebrow: "Das Landgut auf einen Blick",
+        title: "Eure Hochzeitslocation in Vestenbergsgreuth",
+        text: venueFacts.description,
+        points: venueFacts.features.map((feature) => `${feature.name}: ${feature.value}`)
+      },
       {
         title: "See, Garten und Landhaus als zusammenhängender Rahmen",
         text:
@@ -252,6 +300,11 @@ export const sitePages: SitePage[] = [
         text:
           "Viele Paare suchen keinen Standardsaal, sondern einen Ort, der sich für diesen Tag wirklich nach ihrem eigenen Hochzeitsort anfühlt."
       }
+    ],
+    faqs: venueFaqs,
+    relatedLinks: [
+      { href: "/hochzeitsratgeber/hochzeitslocation-besichtigen-fragen", label: "Fragen für eure Besichtigung", description: "Mit den richtigen Fragen die Location kennenlernen." },
+      { href: "/trauung", label: "Freie Trauung am See", description: "Euer Ja-Wort und die Feier an einem Ort." }
     ]
   },
   {
@@ -279,6 +332,10 @@ export const sitePages: SitePage[] = [
         text:
           "Es verändert den Tagesbeginn. Deshalb sollte früh geklärt werden, wer dabei ist, wann ihr ankommt und wie der Übergang zur Trauung funktioniert."
       }
+    ],
+    relatedLinks: [
+      { href: "/hochzeitsratgeber/getting-ready-vor-ort", label: "Getting Ready vor Ort planen", description: "Vorbereitung, Ruhe und kurze Wege am Hochzeitstag." },
+      { href: "/location", label: "Die Hochzeitslocation entdecken", description: "See, Garten und Landhaus für euren Tag." }
     ]
   },
   {

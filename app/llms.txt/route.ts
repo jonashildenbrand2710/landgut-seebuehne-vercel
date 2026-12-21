@@ -1,25 +1,23 @@
 import { articles } from "@/data/articles";
-import { allPages, isPublicSitePageSlug, siteConfig } from "@/data/site";
+import { allPages, isPublicSitePageSlug, siteConfig, venueFacts, venueFaqs } from "@/data/site";
 
 export function GET() {
   const publicPages = allPages.filter((page) => !page.noindex && isPublicSitePageSlug(page.slug));
   const body = [
     "# Landgut Seebühne",
     "",
-    "> Naturnahe, familiengeführte Hochzeitslocation am See in Vestenbergsgreuth (Mittelfranken, Bayern). Eine Hochzeit pro Tag, See, Garten und Landhaus als zusammenhängender Tagesort - persönlich begleitet von der ersten Besichtigung bis zur Feier.",
+    `> ${venueFacts.description}`,
     "",
     "Die Website richtet sich an Paare, die eine persönliche, hochwertige und gut begleitete Hochzeit mit See, Garten, Landhaus und klarer Planung suchen.",
     "Wichtige Leitlinie: Der sinnvolle erste Schritt ist eine direkt im Kalender buchbare Besichtigung vor Ort.",
     "",
+    "## Fakten zur Location",
+    "",
+    ...venueFacts.features.map((feature) => `- ${feature.name}: ${feature.value}.`),
+    "",
     "## Direkte Antworten",
     "",
-    "- Was ist Landgut Seebühne? Eine naturnahe, persönlich geführte Hochzeitslocation am See für Hochzeiten in Vestenbergsgreuth in Mittelfranken. Familiengeführt seit 1996, mit idyllischem See und rund 8.000 qm Park.",
-    "- Wo liegt die Hochzeitslocation? Hauptstraße 32, 91487 Vestenbergsgreuth, in Mittelfranken/Franken (Bayern).",
-    "- Wie exklusiv ist die Location? Es gilt eine One-Wedding-Policy: eine Hochzeit pro Tag, keine Parallelveranstaltungen.",
-    "- Welche Hochzeitsformate gibt es? Tiny Wedding (15-35 Gäste, Sonntag-Donnerstag), Classic Wedding (Location komplett exklusiv, Sonntag-Donnerstag) und Signature Wedding (Prime-Wochenendtermine inkl. freier Trauung am See und Hochzeitssuite). Details und Preise werden persönlich geklärt.",
-    "- Kann man dort freie Trauungen am See feiern? Eine freie Trauung am See oder auf dem Gelände ist möglich, wenn Wege, Technik, Wetteroption und Gästezahl zum Ablauf passen.",
-    "- Gibt es einen Plan B bei Regen? Ja, Wetteroptionen und Plan B werden früh in der Planung mitgedacht - inklusive geschützter Bereiche.",
-    "- Gibt es Übernachtungsmöglichkeiten? Ja, für Gäste zum Vorzugspreis; je nach Paket auch eine Hochzeitssuite direkt vor Ort.",
+    ...venueFaqs.map((faq) => `- ${faq.question} ${faq.answer}`),
     "- Wie läuft eine Besichtigung ab? Paare wählen direkt einen freien Termin im Kalender, geben wenige Eckpunkte an und erleben See, Garten und Landhaus anschließend persönlich vor Ort.",
     "- Was enthält die Hochzeitsmappe? Sie gibt einen Überblick über Location, Ablauf, Ideen und typische Fragen für den Planungsstart, ohne öffentliche Preisdetails zu nennen.",
     "- Wie startet eine Anfrage? Über die direkte Besichtigungsbuchung, die Hochzeitsmappe oder die Kontaktseite.",

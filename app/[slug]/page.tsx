@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { CTASection, FAQ, SectionBand } from "@/components/PageSections";
 import { Hero } from "@/components/Hero";
+import { ArticleRelatedLinks } from "@/components/MarkdownArticle";
 import { PageJsonLd } from "@/components/StructuredData";
 import { getPageBySlug, isPublicSitePageSlug, sitePages } from "@/data/site";
 import { pageMetadata } from "@/lib/page-metadata";
@@ -66,6 +67,7 @@ export default async function DynamicPage({ params }: PageProps) {
         />
       ))}
       <FAQ items={page.faqs} />
+      <ArticleRelatedLinks links={page.relatedLinks ?? []} />
       {!["datenschutz", "impressum"].includes(page.slug) ? (
         <CTASection allowDirectActions={page.slug === "termin-buchen"} />
       ) : null}
