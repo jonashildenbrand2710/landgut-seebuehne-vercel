@@ -24,8 +24,8 @@ const defaultRelatedLinks: ArticleRelatedLink[] = [
     description: "Persönlicher Online-Begleiter mit Überblick, Ablaufideen und Fragen für euren Planungsstart."
   },
   {
-    href: "/besichtigung",
-    label: "Besichtigung",
+    href: "/location",
+    label: "Hochzeitslocation am See",
     description: "So erlebt ihr See, Garten und Landhaus persönlich vor Ort."
   },
   {
@@ -37,15 +37,19 @@ const defaultRelatedLinks: ArticleRelatedLink[] = [
 
 const relatedLinksBySlug: Record<string, ArticleRelatedLink[]> = {
   "freie-trauung-am-see": [
-    defaultRelatedLinks[0],
+    {
+      href: "/trauung",
+      label: "Freie Trauung am Landgut Seebühne",
+      description: "So verbinden sich Trauung am See und Hochzeitsfeier vor Ort."
+    },
     defaultRelatedLinks[1],
     defaultRelatedLinks[2]
   ],
   "hochzeitslocation-besichtigen-fragen": [
     {
-      href: "/besichtigung",
-      label: "Besichtigung",
-      description: "Der passende Ablauf für euren persönlichen Rundgang vor Ort."
+      href: "/hochzeitsmappe",
+      label: "Hochzeitsmappe",
+      description: "Orientierung für eure Planung vor der persönlichen Besichtigung."
     },
     defaultRelatedLinks[1],
     defaultRelatedLinks[2]
@@ -132,6 +136,7 @@ export default async function ArticlePage({ params }: ArticlePageProps) {
           <h1>{article.title}</h1>
           <p>{article.description}</p>
           <div className="article-meta" aria-label="Artikelinformationen">
+            <span>Von <Link href="/uber-uns">Landgut Seebühne</Link></span>
             <span>{article.readingTime}</span>
             <span>{article.wordCount.toLocaleString("de-DE")} Wörter</span>
             {article.dateModified ? (

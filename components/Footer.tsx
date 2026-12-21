@@ -5,8 +5,12 @@ import { CookieSettingsButton } from "@/components/CookieSettingsButton";
 import { mainNavigation, siteConfig } from "@/data/site";
 
 const footerSecondaryLinks = [
+  { label: "Hochzeitslocation am See", href: "/location" },
+  { label: "Freie Trauung", href: "/trauung" },
+  { label: "Getting Ready", href: "/getting-ready" },
+  { label: "Über uns", href: "/uber-uns" },
   { label: "Besichtigung", href: "/termin-buchen" },
-  { label: "Kennenlerngespräch", href: "/termin-buchen" }
+  { label: "Kontakt", href: "/kontaktformular" }
 ];
 
 export function Footer() {

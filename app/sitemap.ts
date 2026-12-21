@@ -10,12 +10,12 @@ function pagePriority(slug: string) {
 }
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const now = new Date();
+  // Ein Build ist keine redaktionelle Änderung. Ohne belegtes Inhaltsdatum
+  // bleibt lastModified weg, statt bei jedem Deployment Aktualität vorzutäuschen.
   const pages = allPages
     .filter((page) => !page.noindex && isPublicSitePageSlug(page.slug))
     .map((page) => ({
       url: `${siteConfig.domain}${page.slug ? `/${page.slug}` : "/"}`,
-      lastModified: now,
       changeFrequency: page.slug ? ("weekly" as const) : ("daily" as const),
       priority: pagePriority(page.slug)
     }));
@@ -23,13 +23,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
   const articlePages = [
     {
       url: `${siteConfig.domain}/hochzeitsratgeber`,
-      lastModified: now,
       changeFrequency: "weekly" as const,
       priority: 0.7
     },
     ...articles.map((article) => ({
       url: `${siteConfig.domain}/hochzeitsratgeber/${article.slug}`,
-      lastModified: article.dateModified ? new Date(article.dateModified) : now,
+      ...(article.dateModified ? { lastModified: article.dateModified } : {}),
       changeFrequency: "monthly" as const,
       priority: 0.65
     }))
