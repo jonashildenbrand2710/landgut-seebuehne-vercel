@@ -8,14 +8,16 @@ const confirmed = { booking: { status: "scheduled" }, google_calendar: { synced:
 function harness(storage = undefined) {
   const calls = [];
   const loads = [];
+  const signals = [];
   const tracker = createGoogleAdsTracker(config, {
+    signalEvent: (...args) => signals.push(args),
     disableAnalytics: () => {},
     command: (...args) => calls.push(args),
     loadTag: (tagId) => loads.push(tagId),
     pageLocation: () => "https://venue.example/termin-buchen?gclid=click-id&access_token=private",
     storage
   });
-  return { calls, loads, tracker };
+  return { calls, loads, signals, tracker };
 }
 
 test("activation requires an explicit flag, valid Ads ID and booking label", () => {
@@ -74,14 +76,15 @@ test("preview and unconfirmed calendar bookings do not become conversions", () =
   assert.equal(calls.filter(([command]) => command === "event").length, 0);
 });
 
-test("a confirmed phone or tour booking queues one conversion without contact data", () => {
-  const { calls, tracker } = harness();
+test("only a confirmed phone booking queues one conversion and named signal without contact data", () => {
+  const { calls, tracker, signals } = harness();
   tracker.setConsent(true);
   assert.equal(tracker.trackBooking(confirmed, "booking-1", "phone"), true);
   assert.equal(tracker.trackBooking(confirmed, "booking-1", "phone"), false);
-  assert.equal(tracker.trackBooking(confirmed, "booking-2", "tour"), true);
+  assert.equal(tracker.trackBooking(confirmed, "booking-2", "tour"), false);
   const events = calls.filter(([command]) => command === "event");
-  assert.equal(events.length, 2);
+  assert.equal(events.length, 1);
+  assert.deepEqual(signals, [["conversion_erstgespraech", "booking-1"]]);
   assert.deepEqual(events[0], ["event", "conversion", {
     send_to: "AW-123456789/booking-label",
     transaction_id: "booking-1",
@@ -96,10 +99,10 @@ test("persistent transaction guard prevents replay by a new tracker", () => {
   const storage = { getItem: (key) => records.get(key), setItem: (key, value) => records.set(key, value) };
   const first = harness(storage);
   first.tracker.setConsent(true);
-  assert.equal(first.tracker.trackBooking(confirmed, "booking-1", "tour"), true);
+  assert.equal(first.tracker.trackBooking(confirmed, "booking-1", "phone"), true);
   const second = harness(storage);
   second.tracker.setConsent(true);
-  assert.equal(second.tracker.trackBooking(confirmed, "booking-1", "tour"), false);
+  assert.equal(second.tracker.trackBooking(confirmed, "booking-1", "phone"), false);
 });
 
 test("withdrawal blocks future conversions even if the tag is loaded", () => {

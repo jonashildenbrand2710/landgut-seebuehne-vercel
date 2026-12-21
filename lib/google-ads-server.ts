@@ -37,7 +37,7 @@ export function googleAdsServerConfig(): ServerConfig | null {
 export function googleAdsServerPayload(event: GoogleAdsServerEvent, config: ServerConfig, now = new Date()) {
   // An absent, rejected or withdrawn opt-in must never inherit account defaults.
   if (event.consent !== "granted") return null;
-  const validId = event.kind === "lead" ? /^lead_[a-f0-9]{64}$/ : /^(erstgespraech|besichtigung)_[a-f0-9-]{36}$/;
+  const validId = event.kind === "lead" ? /^lead_[a-f0-9]{64}$/ : /^erstgespraech_[a-f0-9-]{36}$/;
   if (!validId.test(event.transactionId)) return null;
   const adIdentifiers = parseGoogleAdsAttribution(event.attribution);
   if (!Object.keys(adIdentifiers).length) return null;

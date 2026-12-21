@@ -41,6 +41,10 @@ export function GoogleAdsTracking() {
         for (const id of measurementIds) window[`ga-disable-${id}`] = true;
       },
       command,
+      signalEvent: (event, transactionId) => {
+        window.dataLayer ??= [];
+        window.dataLayer.push({ event, transaction_id: transactionId });
+      },
       pageLocation: () => window.location.href,
       storage,
       loadTag: (tagId) => {

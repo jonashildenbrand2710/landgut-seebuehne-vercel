@@ -20,7 +20,7 @@ export type AppointmentPolicy = {
 
 export const appointmentPolicies: Record<BookingAppointmentType, AppointmentPolicy> = {
   phone: {
-    durationMinutes: 30,
+    durationMinutes: 15,
     stepMinutes: 30,
     windows: [{ end: "20:00", start: "10:00", weekdays: [0, 1, 2, 3, 4, 5, 6] }],
   },

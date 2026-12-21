@@ -73,7 +73,7 @@ export function getBookingFlowConfig(appointmentType: BookingAppointmentType): B
     appointmentType: "phone",
     description:
       "Am Telefon sprechen wir über Preise und freie Hochzeitstermine und geben euch eine persönliche Einschätzung.",
-    durationMinutes: 30,
+    durationMinutes: 15,
     fields: sharedFields,
     heading: "Kurz kennenlernen",
     rangeDays: bookingRangeDays,

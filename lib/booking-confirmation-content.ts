@@ -81,7 +81,7 @@ export function buildBookingConfirmationEmail(
     : [
         ["Termin", appointment],
         ["Telefonnummer", payload.contact.phone],
-        ["Dauer", "ca. 30 Minuten"]
+        ["Dauer", `${Math.round((new Date(payload.booking.slot.end).getTime() - new Date(payload.booking.slot.start).getTime()) / 60_000)} Minuten`]
       ];
   const detailText = detailRows.map(([label, value]) => `${label}: ${value}`).join("\n");
   const rows = detailRows

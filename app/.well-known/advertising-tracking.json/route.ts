@@ -35,17 +35,17 @@ export function GET() {
     },
     conversionEvents: [
       {
-        key: "generate_lead",
-        conversionActionName: "generate_leads_conv",
-        trigger: "confirmed_lead_submission",
+        key: "conversion_hochzeitsmappe",
+        conversionActionName: "Download_Hochzeitsmappe",
+        trigger: "confirmed_activecampaign_submission",
         sendTo: `${tagId}/${leadLabel}`,
         enhancedConversions: false,
         deduplicateWithTransactionId: true
       },
       {
-        key: "book_appointment",
-        conversionActionName: "Termin erfolgreich gebucht",
-        trigger: "confirmed_calendar_booking",
+        key: "conversion_erstgespraech",
+        conversionActionName: "Buchung_Erstgespraech",
+        trigger: "confirmed_phone_calendar_booking",
         sendTo: `${tagId}/${bookingLabel}`,
         enhancedConversions: false,
         deduplicateWithTransactionId: true

@@ -10,7 +10,7 @@ function bookingPayload(type, overrides = {}) {
   return {
     booking: {
       slot: {
-        end: "2026-09-13T10:30:00.000Z",
+        end: type === "phone" ? "2026-09-13T09:30:00.000Z" : "2026-09-13T10:30:00.000Z",
         start: "2026-09-13T09:00:00.000Z",
         timezone: "Europe/Berlin"
       },
@@ -40,7 +40,7 @@ test("erstellt die Telefonbestätigung mit Telefonnummer und 30 Minuten", () => 
 
   assert.equal(content.subject, "Lea, euer Telefontermin auf der Seebühne ist bestätigt");
   assert.match(content.text, /Telefonnummer: \+49 170 1234567/);
-  assert.match(content.text, /Dauer: ca\. 30 Minuten/);
+  assert.match(content.text, /Dauer: 30 Minuten/);
   assert.doesNotMatch(content.text, /Ort: Landgut/);
 });
 
@@ -82,4 +82,9 @@ test("erstellt für den Telefontermin eine Kalenderdatei ohne falschen Veranstal
   assert.match(invite, /SUMMARY:Telefontermin Landgut Seebühne/);
   assert.match(invite, /Wir melden uns unter \+49 170 1234567\./);
   assert.doesNotMatch(invite, /LOCATION:/);
+});
+
+ test("new phone slots use their actual 15-minute duration", () => {
+  const content = buildBookingConfirmationEmail({ ...bookingPayload("phone"), booking: { type: "phone", slot: { start: "2026-07-22T10:00:00Z", end: "2026-07-22T10:15:00Z" } } });
+  assert.match(content.text, /Dauer: 15 Minuten/);
 });

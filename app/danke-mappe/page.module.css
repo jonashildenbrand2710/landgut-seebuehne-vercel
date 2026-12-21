@@ -1,0 +1,11 @@
+.page { min-height: 85vh; padding: 145px 1.25rem 5rem; background: #f3f4eb; color: #2a3930; }
+.card { max-width: 760px; margin: auto; text-align: center; }
+.check { display: inline-flex; justify-content: center; align-items: center; width: 64px; height: 64px; border-radius: 50%; background: #dce5d2; color: #45663d; }
+.eyebrow { margin-top: 1.5rem; font-size: .7rem; font-weight: 600; letter-spacing: .15em; text-transform: uppercase; }
+.card h1 { font-family: var(--font-serif), Georgia, serif; font-weight: 400; font-size: clamp(2.4rem, 5vw, 4rem); line-height: 1.15; letter-spacing: -.04em; margin: 1.25rem 0; }
+.card h1 em { color: #778369; }
+.card p { line-height: 1.8; }
+.next { background: white; padding: 2rem; margin: 2rem 0; border-radius: 14px; }
+.next h2 { font-family: var(--font-serif), Georgia, serif; font-weight: 400; font-size: 1.8rem; }
+.next a { margin-top: 1rem; }
+.online { display: inline-flex; gap: .5rem; align-items: center; font-size: .95rem; text-underline-offset: .25em; }

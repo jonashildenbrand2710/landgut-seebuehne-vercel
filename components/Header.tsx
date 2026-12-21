@@ -63,7 +63,7 @@ export function Header({
 
   return (
     <header className={headerClassName}>
-      <Link className={brandClassName} href="/" aria-label="Landgut Seebühne Startseite">
+      <Link className={brandClassName} href={pathname === "/hochzeitslocation" ? "#inhalt" : "/"} aria-label="Landgut Seebühne">
         <BrandLogo className={`brand-logo brand-logo-header brand-logo-header--${variant}`} decorative priority />
       </Link>
     </header>

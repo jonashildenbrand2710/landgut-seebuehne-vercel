@@ -116,6 +116,7 @@ test("direct delivery retries transient errors with identical IDs and keeps fail
 
 test("confirmed lead route sends the exact browser receipt ID; invalid, denied and failed enquiries never upload", async (t) => {
   const { POST } = await import("../app/api/hochzeitsmappe/route.ts");
+  Object.assign(process.env, { ACTIVECAMPAIGN_API_URL: "https://activecampaign.example", ACTIVECAMPAIGN_API_KEY: "test-only", ACTIVECAMPAIGN_HOCHZEITSMAPPE_AUTOMATION_ID: "1" });
   let deliveryStatus = 200;
   const uploads = [];
   t.mock.method(console, "info", () => {});
@@ -123,7 +124,9 @@ test("confirmed lead route sends the exact browser receipt ID; invalid, denied a
   t.mock.method(globalThis, "fetch", async (url, init) => {
     const href = String(url);
     if (href === "https://crm.example/functions/v1/hochzeitsmappe-leads") return Response.json(init.method === "POST" ? { lead_id: "crm-123" } : {});
-    if (href === "https://delivery.example/lead") return new Response("", { status: deliveryStatus });
+    if (href === "https://activecampaign.example/api/3/contact/sync") return Response.json({ contact: { id: "123" } }, { status: deliveryStatus });
+    if (href === "https://activecampaign.example/api/3/contactAutomations") return Response.json({ contactAutomation: { id: "456" } });
+    if (href === "https://delivery.example/lead") return new Response("", { status: 200 });
     if (href === "https://datamanager.googleapis.com/v1/events:ingest") { uploads.push(JSON.parse(init.body)); return Response.json({ requestId: "test-request" }); }
     throw new Error("Unexpected external request");
   });
@@ -133,7 +136,7 @@ test("confirmed lead route sends the exact browser receipt ID; invalid, denied a
     return new Request("https://venue.example/api/hochzeitsmappe", { method: "POST", body: form });
   };
   const result = await POST(request());
-  const receipt = result.headers.get("set-cookie").split(";")[0].slice("lsb_ads_lead=".length);
+  const receipt = result.headers.get("set-cookie").match(/lsb_ads_lead=([^;]+)/)[1];
   assert.equal(uploads[0].events[0].transactionId, verifyGoogleAdsLeadReceipt(receipt).transactionId);
   assert.equal(uploads[0].events[0].transactionId, verifyGoogleAdsLeadReceipt(createGoogleAdsLeadReceipt("crm-123")).transactionId);
   await POST(request({ googleAdsConsent: "denied" }));
@@ -141,6 +144,9 @@ test("confirmed lead route sends the exact browser receipt ID; invalid, denied a
   await POST(request({ email: "bad" }));
   deliveryStatus = 503;
   await POST(request());
+  assert.equal(uploads.length, 1);
+  process.env.ACTIVECAMPAIGN_API_KEY = "";
+  await POST(request()); // accepted fallback does not upload
   assert.equal(uploads.length, 1);
 });
 
@@ -152,13 +158,13 @@ test("booking route uploads only confirmed calendar bookings with explicit conse
   t.mock.method(console, "info", () => {});
   t.mock.method(console, "error", () => {});
   t.mock.method(globalThis, "fetch", async (url, init) => {
-    if (String(url) === "https://booking.example/book") return Response.json({ booking: { status: "confirmed" }, google_calendar: { synced, eventId: synced ? "calendar-confirmed" : undefined } });
+    if (String(url) === "https://booking.example/book") return Response.json({ booking: { status: "scheduled" }, google_calendar: { synced, eventId: synced ? "calendar-confirmed" : undefined } });
     if (String(url) === "https://datamanager.googleapis.com/v1/events:ingest") { uploads.push(JSON.parse(init.body)); return adsStatus === 200 ? Response.json({ requestId: "test-request" }) : Response.json({ error: { status: "PERMISSION_DENIED" } }, { status: adsStatus }); }
     throw new Error("Unexpected external request");
   });
   const id = "erstgespraech_12345678-1234-1234-1234-123456789012";
-  const request = (consent = "granted") => new Request("https://venue.example/api/booking/book", { method: "POST", body: JSON.stringify({
-    eventId: id, booking: { type: "phone", slot: { start: "2026-11-01T10:00:00Z", end: "2026-11-01T10:30:00Z" } },
+  const request = (consent = "granted", type = "phone") => new Request("https://venue.example/api/booking/book", { method: "POST", body: JSON.stringify({
+    eventId: id, booking: { type, slot: { start: "2026-11-01T10:00:00Z", end: "2026-11-01T10:30:00Z" } },
     contact: { email: "test@example.invalid", phone: "+491234567890", name: "Test Only" },
     tracking: { marketingConsent: consent, googleAdsAttribution: { gclid: "test-click" } }, source: { page: "/termin-buchen" }
   }) });
@@ -166,6 +172,7 @@ test("booking route uploads only confirmed calendar bookings with explicit conse
   assert.equal(uploads[0].events[0].transactionId, id);
   assert.equal(uploads[0].destinations[0].productDestinationId, "456");
   await POST(request("denied"));
+  await POST(request("granted", "tour"));
   synced = false;
   await POST(request());
   assert.equal(uploads.length, 1);
