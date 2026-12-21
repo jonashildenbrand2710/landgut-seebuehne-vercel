@@ -41,7 +41,7 @@ test("a partial overlap blocks the entire affected start slot", () => {
 
 test("phone policy allows every weekday in 30-minute steps", () => {
   const policy = appointmentPolicies.phone;
-  assert.equal(policy.durationMinutes, 30);
+  assert.equal(policy.durationMinutes, 15);
   assert.equal(slotMatchesPolicy(at(10), policy, "Europe/Berlin"), true);
   assert.equal(slotMatchesPolicy(at(19, 30), policy, "Europe/Berlin"), true);
   assert.equal(slotMatchesPolicy(at(19, 45), policy, "Europe/Berlin"), false);
@@ -78,7 +78,8 @@ test("only supported appointment types are accepted", () => {
 });
 
 test("client-provided end times cannot change the policy duration", () => {
-  assert.equal(slotEndMatchesPolicy(at(10), at(10, 30), appointmentPolicies.phone), true);
+  assert.equal(slotEndMatchesPolicy(at(10), at(10, 15), appointmentPolicies.phone), true);
+  assert.equal(slotEndMatchesPolicy(at(10), at(10, 30), appointmentPolicies.phone), false);
   assert.equal(slotEndMatchesPolicy(at(10), at(11), appointmentPolicies.phone), false);
   assert.equal(slotEndMatchesPolicy(at(10), at(11, 30), appointmentPolicies.tour), true);
   assert.equal(slotEndMatchesPolicy(at(10), at(11), appointmentPolicies.tour), false);

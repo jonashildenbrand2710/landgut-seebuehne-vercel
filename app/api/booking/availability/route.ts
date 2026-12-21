@@ -7,7 +7,7 @@ import {
 
 const berlinTimeZone = "Europe/Berlin";
 const previewPolicies = {
-  phone: { durationMinutes: 30 },
+  phone: { durationMinutes: 15 },
   tour: { durationMinutes: 90 }
 } as const;
 

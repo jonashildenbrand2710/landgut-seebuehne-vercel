@@ -1,0 +1,3 @@
+.footer { padding: 2rem max(6vw, 1.25rem); background: #f1eee5; color: #404b41; font-size: .85rem; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 1.25rem; }
+.footer nav { display: flex; flex-wrap: wrap; gap: 1.5rem; }
+.footer a { text-underline-offset: .25em; }

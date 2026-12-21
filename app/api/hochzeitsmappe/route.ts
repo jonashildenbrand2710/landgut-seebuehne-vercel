@@ -8,7 +8,9 @@ import {
 import { submitHochzeitsmappeLeadToActiveCampaign } from "@/lib/hochzeitsmappe-lead";
 import {
   createHochzeitsmappeAccessToken,
-  createHochzeitsmappeAccessUrl
+  createHochzeitsmappeAccessUrl,
+  HOCHZEITSMAPPE_ACCESS_COOKIE,
+  HOCHZEITSMAPPE_ACCESS_TTL_SECONDS
 } from "@/lib/hochzeitsmappe-access";
 import { normalizeMetaEventId, sendMetaCompleteRegistration } from "@/lib/meta-capi";
 import { META_EVENT_NAME } from "@/lib/meta-events";
@@ -36,8 +38,17 @@ function redirect(request: Request, path: string) {
   return Response.redirect(new URL(path, request.url), 303);
 }
 
-async function confirmedLeadRedirect(url: URL, formData: FormData, leadId: string) {
-  const response = NextResponse.redirect(url, 303);
+async function confirmedLeadRedirect(url: URL, formData: FormData, leadId: string, accessToken: string) {
+  const destination = new URL("/danke-mappe", url);
+  for (const name of ["meta_event", "event_id", "funnel"]) {
+    const value = url.searchParams.get(name);
+    if (value) destination.searchParams.set(name, value);
+  }
+  const response = NextResponse.redirect(destination, 303);
+  response.cookies.set(HOCHZEITSMAPPE_ACCESS_COOKIE, accessToken, {
+    httpOnly: true, secure: url.protocol === "https:", sameSite: "lax", path: "/",
+    maxAge: HOCHZEITSMAPPE_ACCESS_TTL_SECONDS
+  });
   if (GOOGLE_ADS_CONFIG?.leadLabel && clean(formData.get("googleAdsConsent")) === "granted") {
     const receipt = createGoogleAdsLeadReceipt(leadId);
     const verified = verifyGoogleAdsLeadReceipt(receipt || undefined);
@@ -171,15 +182,15 @@ export async function POST(request: Request) {
   };
   const metaEventId = normalizeMetaEventId(clean(formData.get("metaEventId")), "hochzeitsmappe");
 
-  if (!payload.firstName || !payload.lastName || !payload.email || !payload.phone) {
+  if (!payload.firstName || !payload.email || payload.firstName.length > 100) {
     return redirect(request, `${formPath}?status=missing#mappe-form`);
   }
 
-  if (!isValidEmail(payload.email)) {
+  if (payload.email.length > 254 || !isValidEmail(payload.email)) {
     return redirect(request, `${formPath}?status=invalid-email#mappe-form`);
   }
 
-  if (!isValidPhone(payload.phone)) {
+  if (payload.phone && !isValidPhone(payload.phone)) {
     return redirect(request, `${formPath}?status=invalid-phone#mappe-form`);
   }
 
@@ -232,7 +243,8 @@ export async function POST(request: Request) {
 
       await sendHochzeitsmappeConversion(request, formData, payload, metaEventId);
 
-      return confirmedLeadRedirect(immediateAccessUrl, formData, crmLead.lead_id);
+      // A fallback acceptance is not a confirmed ActiveCampaign submission.
+      return NextResponse.redirect(immediateAccessUrl, 303);
     }
 
     await updateActiveCampaignStatus({
@@ -260,5 +272,5 @@ export async function POST(request: Request) {
 
   await sendHochzeitsmappeConversion(request, formData, payload, metaEventId);
 
-  return confirmedLeadRedirect(immediateAccessUrl, formData, crmLead.lead_id);
+  return confirmedLeadRedirect(immediateAccessUrl, formData, crmLead.lead_id, accessToken);
 }

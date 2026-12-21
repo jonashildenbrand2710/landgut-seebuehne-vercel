@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Inclusive_Sans, Noto_Serif_Georgian } from "next/font/google";
 import { ConsentBanner } from "@/components/ConsentBanner";
 import { Footer } from "@/components/Footer";
+import { FunnelFooter } from "@/components/FunnelFooter";
 import { GoogleAdsTracking } from "@/components/GoogleAdsTracking";
 import { Header } from "@/components/Header";
 import { MetaConversionFromQuery } from "@/components/MetaConversionTracking";
@@ -91,7 +92,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
         <SiteJsonLd />
         <Header />
         <main id="inhalt">{children}</main>
-        <Footer />
+        <FunnelFooter><Footer /></FunnelFooter>
         <ConsentBanner />
         <ScrollReveal />
       </body>

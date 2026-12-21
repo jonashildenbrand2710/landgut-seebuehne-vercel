@@ -129,17 +129,24 @@ export type SitePage = {
   noindex?: boolean;
 };
 
-// Bereits öffentlich belegte Fakten. Keine geschätzten Kapazitäten, Preise oder
+// Öffentlich belegte Fakten; Kapazitäten/Catering am 21.12.2026 vom Betreiber bestätigt.
+// Keine geschätzten Kapazitäten, Preise oder
 // Zusagen ergänzen; HTML, JSON-LD und llms.txt verwenden diese gemeinsame Quelle.
 export const venueFacts = {
   description:
     "Das Landgut Seebühne ist eine familiengeführte Hochzeitslocation am See in Vestenbergsgreuth in Mittelfranken, Bayern. See, Garten und Landhaus bilden einen Ort für freie Trauung, Empfang und Hochzeitsfeier.",
   foundingDate: "1996",
+  maxGuests: 130,
+  overnightBeds: 60,
+  houseCaterers: 4,
   features: [
     { name: "See und Garten", value: "Idyllischer See und rund 8.000 Quadratmeter Park" },
     { name: "Exklusivität", value: "Eine Hochzeit pro Tag, keine Parallelveranstaltungen" },
     { name: "Freie Trauung", value: "Freie Trauung am See oder auf dem Gelände möglich" },
-    { name: "Landhaus", value: "Innenbereiche für Dinner und Feier" }
+    { name: "Landhaus", value: "Innenbereiche für Dinner und Feier" },
+    { name: "Gästezahl", value: "Platz für bis zu 130 Hochzeitsgäste" },
+    { name: "Übernachten", value: "Bis zu 60 Betten auf dem Landgut; weitere Unterkünfte in 3–7 km Entfernung" },
+    { name: "Catering", value: "Frei wählbares Catering; vier Hauscaterer stehen zur Auswahl" }
   ]
 };
 
@@ -162,7 +169,7 @@ export const venueFaqs = [
   },
   {
     question: "Können Hochzeitsgäste vor Ort übernachten?",
-    answer: "Es gibt Übernachtungsmöglichkeiten. Die aktuelle Verfügbarkeit und den passenden Rahmen für euch und eure Gäste klären wir persönlich; eine Zimmerbuchung ist damit noch nicht zugesagt."
+    answer: "Auf dem Landgut stehen bis zu 60 Betten zur Verfügung. Für weitere Gäste gibt es gemütliche Airbnbs, Hotels und Landgasthöfe in 3–7 km Entfernung. Die Verfügbarkeit klären wir persönlich; eine Zimmerbuchung ist damit noch nicht zugesagt."
   }
 ];
 
@@ -226,6 +233,16 @@ export const indexPage = {
 } satisfies SitePage;
 
 export const sitePages: SitePage[] = [
+  {
+    slug: "hochzeitslocation",
+    title: "Eure Hochzeit am See in Mittelfranken",
+    description: "Feiert exklusiv auf dem Landgut Seebühne: bis zu 130 Gäste, freie Trauung am See und 60 Betten. Hochzeitsmappe anfordern oder 15 Minuten kennenlernen.",
+    heroEyebrow: "Eure Hochzeitslocation in Mittelfranken",
+    heroTitle: "Euer Ja-Wort. Euer See. Euer Tag.",
+    heroText: "Ein Landgut nur für euch.",
+    imageKey: "hero",
+    sections: []
+  },
   {
     slug: "trauung",
     navTitle: "Trauung",
@@ -302,7 +319,7 @@ export const sitePages: SitePage[] = [
       }
     ],
     faqs: venueFaqs,
-    relatedLinks: [
+    relatedLinks: [{ href: "/hochzeitslocation", label: "Eure Hochzeit am See planen", description: "Hochzeitsmappe anfordern oder einen unverbindlichen Telefontermin vereinbaren." },
       { href: "/hochzeitsratgeber/hochzeitslocation-besichtigen-fragen", label: "Fragen für eure Besichtigung", description: "Mit den richtigen Fragen die Location kennenlernen." },
       { href: "/trauung", label: "Freie Trauung am See", description: "Euer Ja-Wort und die Feier an einem Ort." }
     ]
@@ -691,6 +708,7 @@ export const sitePages: SitePage[] = [
 export const allPages: SitePage[] = [indexPage, ...sitePages];
 
 export const publicSitePageSlugs = [
+  "hochzeitslocation",
   "",
   "location",
   "trauung",

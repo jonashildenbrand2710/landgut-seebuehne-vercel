@@ -29,9 +29,11 @@ test("server receipt authenticates a persisted ID without exposing it or contact
 
 test("lead conversions require consent, a configured label and a server receipt ID; retries deduplicate", () => {
   const commands = [];
+  const signals = [];
   const storage = new Map();
   const config = { tagId: "AW-123456789", bookingLabel: "booking", leadLabel: "lead" };
   const host = {
+    signalEvent: (...args) => signals.push(args),
     command: (...args) => commands.push(args), disableAnalytics: () => {}, loadTag: () => {},
     pageLocation: () => "https://venue.example/hochzeitsmappe/online?token=private&email=private",
     storage: { getItem: (key) => storage.get(key), setItem: (key, value) => storage.set(key, value) }
@@ -53,6 +55,7 @@ test("lead conversions require consent, a configured label and a server receipt 
     send_to: "AW-123456789/lead", transaction_id: id,
     page_location: "https://venue.example/hochzeitsmappe/online", page_referrer: ""
   }]]);
+  assert.deepEqual(signals, [["conversion_hochzeitsmappe", id]]);
   const noLabel = createGoogleAdsTracker({ ...config, leadLabel: undefined }, host);
   noLabel.setConsent(true);
   assert.equal(noLabel.trackLead(id), false);
@@ -100,7 +103,12 @@ test("real lead route issues a receipt only after CRM persistence and delivery s
       return Response.json(init.method === "POST" ? crmBody : {}, { status: crmStatus });
     }
     if (String(url) === "https://delivery.example/lead") return new Response("", { status: deliveryStatus });
-    if (String(url) === "https://activecampaign.example/api/3/contact/sync") return Response.json({ contact: { id: "test-contact" } });
+    if (String(url) === "https://activecampaign.example/api/3/contact/sync") {
+      const contact = JSON.parse(init.body).contact;
+      if (!contact.lastName) assert.equal("lastName" in contact, false);
+      if (!contact.phone) assert.equal("phone" in contact, false);
+      return Response.json({ contact: { id: "test-contact" } });
+    }
     if (String(url) === "https://activecampaign.example/api/3/contactAutomations") return Response.json({ contactAutomation: { id: "test-delivery" } });
     throw new Error("Unexpected external request in isolated tracking test");
   });
@@ -109,32 +117,38 @@ test("real lead route issues a receipt only after CRM persistence and delivery s
     for (const [key, value] of Object.entries({ firstName: "Test", lastName: "Only", email: "test@example.invalid", phone: "+491234567890", googleAdsConsent: consent, ...extra })) data.set(key, value);
     return new Request("https://venue.example/api/hochzeitsmappe", { method: "POST", body: data });
   };
-  const success = await POST(request());
-  assert.equal(success.status, 303);
-  const cookie = success.headers.get("set-cookie");
-  assert.match(cookie, /lsb_ads_lead=/);
-  assert.match(cookie, /HttpOnly/);
-  assert.match(cookie, /Secure/);
-  assert.match(cookie, /Path=\/hochzeitsmappe\/online/);
-  assert.ok(verifyGoogleAdsLeadReceipt(cookie.split(";")[0].slice("lsb_ads_lead=".length)));
-  assert.equal(success.headers.get("location").includes("lead_"), false);
-  assert.equal((await POST(request("denied"))).headers.get("set-cookie"), null);
-  assert.equal((await POST(request("granted", { email: "invalid" }))).headers.get("set-cookie"), null);
-  assert.equal((await POST(request("granted", { website: "spam" }))).headers.get("set-cookie"), null);
-  crmBody = {};
-  assert.equal((await POST(request())).headers.get("set-cookie"), null);
-  crmStatus = 503;
-  assert.equal((await POST(request())).headers.get("set-cookie"), null);
-  crmStatus = 200;
-  crmBody = { lead_id: "persisted-123" };
+  // Fallback delivery is not an ActiveCampaign confirmation, even with consent.
+  const fallback = await POST(request());
+  assert.equal(fallback.status, 303);
+  assert.equal(fallback.headers.get("set-cookie"), null);
+  assert.match(fallback.headers.get("location"), /api\/hochzeitsmappe\/zugang/);
   deliveryStatus = 503;
   assert.equal((await POST(request())).headers.get("set-cookie"), null);
-  // The production ActiveCampaign path must issue the same receipt as fallback.
   Object.assign(process.env, {
     ACTIVECAMPAIGN_API_URL: "https://activecampaign.example", ACTIVECAMPAIGN_API_KEY: "test-only",
     ACTIVECAMPAIGN_HOCHZEITSMAPPE_AUTOMATION_ID: "1", ACTIVECAMPAIGN_HOCHZEITSMAPPE_LIST_ID: "",
     ACTIVECAMPAIGN_HOCHZEITSMAPPE_TAG_IDS: ""
   });
-  assert.match((await POST(request())).headers.get("set-cookie"), /lsb_ads_lead=/);
+  const success = await POST(request("granted", { lastName: "", phone: "" }));
+  assert.equal(success.status, 303);
+  const cookie = success.headers.get("set-cookie");
+  assert.match(cookie, /lsb_ads_lead=/);
+  assert.match(cookie, /HttpOnly/);
+  assert.match(cookie, /Secure/);
+  assert.match(cookie, /Path=\/danke-mappe/);
+  assert.ok(verifyGoogleAdsLeadReceipt(cookie.match(/lsb_ads_lead=([^;]+)/)[1]));
+  assert.equal(new URL(success.headers.get("location")).pathname, "/danke-mappe");
+  assert.equal(success.headers.get("location").includes("lead_"), false);
+  assert.equal(success.headers.get("location").includes("token="), false);
+  const denied = await POST(request("denied"));
+  assert.match(denied.headers.get("set-cookie"), /hochzeitsmappe_access=/);
+  assert.doesNotMatch(denied.headers.get("set-cookie"), /lsb_ads_lead=/);
+  for (const extra of [{ email: "invalid" }, { website: "spam" }, { firstName: "" }]) {
+    assert.equal((await POST(request("granted", extra))).headers.get("set-cookie"), null);
+  }
+  crmBody = {};
+  assert.equal((await POST(request())).headers.get("set-cookie"), null);
+  crmStatus = 503;
+  assert.equal((await POST(request())).headers.get("set-cookie"), null);
   assert.ok(requests.length > 0);
 });

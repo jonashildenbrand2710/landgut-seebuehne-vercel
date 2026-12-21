@@ -8,7 +8,7 @@ Nach einer erfolgreichen Buchung über `/termin-buchen` erhält der Kontakt eine
 eigene Bestätigung für genau den gewählten Funnel:
 
 - Besichtigung: Termin, Adresse und Dauer von ca. 90 Minuten
-- Telefontermin: Termin, angerufene Telefonnummer und Dauer von ca. 30 Minuten
+- Telefontermin: Termin, angerufene Telefonnummer und tatsächlich gebuchten Dauer (neue Telefontermine: 15 Minuten)
 
 Beide Nachrichten enthalten zusätzlich eine `.ics`-Kalenderdatei. Ein Fehler
 beim Mailversand macht die bereits erfolgreiche CRM- und Kalenderbuchung nicht

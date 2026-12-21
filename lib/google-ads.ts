@@ -52,6 +52,7 @@ export type GoogleAdsBooking = {
 export type GoogleAdsHost = {
   disableAnalytics: (measurementIds: readonly string[]) => void;
   command: (...args: unknown[]) => void;
+  signalEvent?: (name: string, transactionId: string) => void;
   loadTag: (tagId: string) => void;
   pageLocation: () => string;
   storage?: Pick<Storage, "getItem" | "setItem">;
@@ -126,17 +127,18 @@ export function createGoogleAdsTracker(config: GoogleAdsConfig, host: GoogleAdsH
       !consent ||
       !initialized ||
       !transactionId ||
-      booking.booking?.status === "preview" ||
+      appointmentType !== "phone" ||
+      booking.booking?.status !== "scheduled" ||
       booking.google_calendar?.synced !== true ||
       !booking.google_calendar.eventId
     ) {
       return false;
     }
 
-    return trackConversion(config.bookingLabel, transactionId, { appointment_type: appointmentType });
+    return trackConversion(config.bookingLabel, transactionId, "conversion_erstgespraech", { appointment_type: appointmentType });
   }
 
-  function trackConversion(label: string, transactionId: string, details: Record<string, string> = {}) {
+  function trackConversion(label: string, transactionId: string, eventName: string, details: Record<string, string> = {}) {
     const key = `google_ads_booking_${config.tagId}_${label}_${transactionId}`;
     if (tracked.has(key)) return false;
     try {
@@ -152,6 +154,8 @@ export function createGoogleAdsTracker(config: GoogleAdsConfig, host: GoogleAdsH
       page_location: googleAdsPageLocation(host.pageLocation()),
       page_referrer: ""
     });
+    // Named funnel signals are dataLayer events; Google Ads receives exactly one conversion.
+    host.signalEvent?.(eventName, transactionId);
     tracked.add(key);
     try {
       host.storage?.setItem(key, "1");
@@ -166,7 +170,7 @@ export function createGoogleAdsTracker(config: GoogleAdsConfig, host: GoogleAdsH
     if (!consent || !initialized || !config.leadLabel || !/^lead_[a-f0-9]{64}$/.test(transactionId)) {
       return false;
     }
-    return trackConversion(config.leadLabel, transactionId);
+    return trackConversion(config.leadLabel, transactionId, "conversion_hochzeitsmappe");
   }
 
   return { setConsent, trackBooking, trackLead };

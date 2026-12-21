@@ -77,13 +77,13 @@ export function HochzeitsmappeForm() {
       onSubmit={handleSubmit}
     >
       <BookOpenCheck aria-hidden="true" size={24} />
-      <h3>Persönlichen Zugang sichern</h3>
+      <h3>Eure Hochzeitsmappe anfordern</h3>
       <Suspense fallback={null}>
         <FormStatusMessage messages={statusMessages} />
       </Suspense>
       <p>
-        Tragt kurz eure Kontaktdaten ein. Direkt danach öffnet sich eure Hochzeitsmappe
-        und der persönliche Zugangslink kommt zusätzlich per E-Mail.
+        Vorname und E-Mail genügen. Wir schicken euch die Hochzeitsmappe per E-Mail;
+        euren persönlichen Online-Zugang könnt ihr anschließend direkt öffnen.
       </p>
       <input
         aria-hidden="true"
@@ -98,19 +98,11 @@ export function HochzeitsmappeForm() {
       <div className="mappe-field-grid">
         <label className="mappe-field">
           <span>Vorname</span>
-          <input autoComplete="given-name" name="firstName" required type="text" />
-        </label>
-        <label className="mappe-field">
-          <span>Nachname</span>
-          <input autoComplete="family-name" name="lastName" required type="text" />
+          <input autoComplete="given-name" maxLength={100} name="firstName" required type="text" />
         </label>
         <label className="mappe-field">
           <span>E-Mail</span>
-          <input autoComplete="email" name="email" required type="email" />
-        </label>
-        <label className="mappe-field">
-          <span>Telefon</span>
-          <input autoComplete="tel" name="phone" required type="tel" />
+          <input autoComplete="email" maxLength={254} name="email" required type="email" />
         </label>
       </div>
       <button className="button primary mappe-submit-button" disabled={isSubmitting} type="submit">
@@ -119,7 +111,7 @@ export function HochzeitsmappeForm() {
         ) : (
           <KeyRound aria-hidden="true" size={18} />
         )}
-        <span>{isSubmitting ? "Zugang wird vorbereitet …" : "Hochzeitsmappe öffnen"}</span>
+        <span>{isSubmitting ? "Mappe wird angefordert …" : "Hochzeitsmappe anfordern"}</span>
       </button>
       <div aria-hidden="true" className="mappe-submit-progress">
         <span />

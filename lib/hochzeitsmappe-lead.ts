@@ -104,8 +104,9 @@ export async function submitHochzeitsmappeLeadToActiveCampaign(lead: Hochzeitsma
     email: lead.email,
     fieldValues: getCustomFields(lead, flowConfig.fieldIds),
     firstName: lead.firstName,
-    lastName: lead.lastName,
-    phone: lead.phone
+    // The short form must not clear contact details already stored in the CRM.
+    ...(lead.lastName ? { lastName: lead.lastName } : {}),
+    ...(lead.phone ? { phone: lead.phone } : {})
   });
 
   const alreadySubscribed = flowConfig.listId

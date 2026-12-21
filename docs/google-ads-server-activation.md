@@ -2,10 +2,21 @@
 
 Status 2026-10-18: account authorization and the exact privacy notice addition explicitly approved by the owner in chat. OAuth grant completed; validate-only requests for both existing destinations returned HTTP 200 with no warnings. Server configuration and production release in progress. No artificial live conversion or change to campaign goals.
 
+## Update 2026-12-21
+
+The owner requested two new website actions. Browser labels and server destinations are now paired as follows (configured through environment variables):
+
+- `Download_Hochzeitsmappe`: `AW-16778828961/h9mECM2MlNEdEKG54sA-`, action ID `7954826829`.
+- `Buchung_Erstgespraech`: `AW-16778828961/NPWDCNCMlNEdEKG54sA-`, action ID `7954826832`.
+
+Only confirmed ActiveCampaign submissions and scheduled, Google-Calendar-synced **phone** bookings qualify. Tours no longer feed the phone goal. Browser conversion dispatches are accompanied by the named dataLayer events `conversion_hochzeitsmappe` / `conversion_erstgespraech`; these are not additional Google conversion calls. The signed lead receipt is read on `/danke-mappe`, never merely from an email-link visit.
+
+The local separate OAuth grant returned `401 unauthorized_client` during a fresh validate-only attempt. No synthetic conversion was uploaded. Existing Vercel server credentials remain unchanged; the production server destination IDs are updated together with the browser labels. A fresh live server-ingestion/attribution confirmation remains pending; local route tests use mocked Google responses. Production logging had no matching server conversion records in the inspected 30-minute window.
+
 ## Behavior
 
-- The website sends successful mappe enquiries and calendar-confirmed phone/tour bookings to Google's Data Manager API, in addition to the existing Google tag.
-- Both sources use the **same existing conversion action and transaction ID**. Mappe IDs come from the signed server receipt; booking IDs are the UUID event IDs already used by the browser. No second conversion action or goal is created.
+- The website sends ActiveCampaign-confirmed mappe enquiries and calendar-confirmed phone bookings to Google's Data Manager API, in addition to the existing Google tag.
+- Both sources use the **same conversion action and transaction ID**. Mappe IDs come from the signed server receipt; booking IDs are the UUID event IDs already used by the browser. The two actions listed in the December update replace the former website targets.
 - Only an explicit `granted` choice permits uploads. Missing consent, rejection and withdrawal block Google uploads. Google receives `adUserData: CONSENT_GRANTED`, `adPersonalization: CONSENT_DENIED` only for consented events.
 - Only GCLID/GBRAID/WBRAID, event timestamp, opaque transaction ID and the action/destination are sent. No email/phone hashes, names, form answers, access links, visitor IP or browser fingerprint are sent by the new server delivery.
 - Click IDs are saved **after opt-in only**, in the current browser tab's first-party session storage (maximum 30 days; normally cleared when the tab closes). Rejection/withdrawal removes this record. No extra advertising cookie is introduced. If storage is blocked, an identifier in the current page URL can still be used.

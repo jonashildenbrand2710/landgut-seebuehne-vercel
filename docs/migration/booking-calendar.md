@@ -4,7 +4,7 @@ Stand: 11. Oktober 2026.
 
 Telefontermine und Besichtigungen sind an allen sieben Wochentagen von
 10:00 bis 20:00 Uhr in der Zeitzone `Europe/Berlin` möglich. Telefontermine
-dauern 30 Minuten, Besichtigungen 90 Minuten. Beginn ist jeweils zur vollen
+dauern 15 Minuten, Besichtigungen 90 Minuten. Beginn ist jeweils zur vollen
 oder halben Stunde; der gesamte Termin muss bis 20:00 Uhr beendet sein.
 
 Telefontermine und Besichtigungen sind bis zu drei Wochen im Voraus auswählbar.

@@ -66,8 +66,8 @@ export async function POST(request: Request) {
   }
 
   // The CRM/calendar confirmation, not the submit button, authorizes this event.
-  if (booking.booking?.status !== "preview" && booking.google_calendar?.synced === true &&
-    booking.google_calendar.eventId && (payload.booking?.type === "phone" || payload.booking?.type === "tour")) {
+  if (booking.booking?.status === "scheduled" && booking.google_calendar?.synced === true &&
+    booking.google_calendar.eventId && payload.booking?.type === "phone") {
     const tracking = payload.tracking && typeof payload.tracking === "object" && !Array.isArray(payload.tracking) ? payload.tracking : {};
     await sendGoogleAdsServerConversion({
       kind: "booking", transactionId: payload.eventId,

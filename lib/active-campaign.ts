@@ -44,8 +44,8 @@ type FieldValueInput = {
 type SyncContactInput = {
   email: string;
   firstName: string;
-  lastName: string;
-  phone: string;
+  lastName?: string;
+  phone?: string;
   fieldValues?: FieldValueInput[];
 };
 

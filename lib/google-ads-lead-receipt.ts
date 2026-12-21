@@ -1,7 +1,7 @@
 import { createHmac, timingSafeEqual } from "node:crypto";
 
 export const GOOGLE_ADS_LEAD_COOKIE = "lsb_ads_lead";
-export const GOOGLE_ADS_LEAD_COOKIE_PATH = "/hochzeitsmappe/online";
+export const GOOGLE_ADS_LEAD_COOKIE_PATH = "/danke-mappe";
 export const GOOGLE_ADS_LEAD_RECEIPT_TTL = 30 * 60;
 
 function receiptSecret() {

@@ -8,7 +8,7 @@ const startServer = process.argv.includes("--start");
 const port = process.env.SEO_AUDIT_PORT || "3107";
 const base = new URL(process.env.SEO_AUDIT_BASE_URL || `http://127.0.0.1:${port}`);
 const canonicalOrigin = new URL(process.env.NEXT_PUBLIC_SITE_URL || "https://www.landgut-seebuehne.de").origin;
-const publicPaths = ["/", "/location", "/trauung", "/getting-ready", "/uber-uns", "/hochzeitsmappe", "/termin-buchen", "/kontaktformular", "/impressum", "/datenschutz", "/hochzeitsratgeber"];
+const publicPaths = ["/", "/hochzeitslocation", "/location", "/trauung", "/getting-ready", "/uber-uns", "/hochzeitsmappe", "/termin-buchen", "/kontaktformular", "/impressum", "/datenschutz", "/hochzeitsratgeber"];
 const privatePaths = ["/danke", "/quizz", "/chatbot", "/zimmerbuchung", "/bewerbung", "/hero-entwuerfe", "/hochzeitsmappe-entwuerfe", "/code-factory-smoke"];
 const redirects = {
   "/preise": "/termin-buchen",
@@ -69,7 +69,7 @@ async function audit() {
   assert.equal(new Set(paths).size, paths.length, "Doppelte Sitemap-URLs");
   for (const url of urls) assert.equal(url.origin, canonicalOrigin, "Falscher Sitemap-Host");
   for (const path of publicPaths) assert(paths.includes(path), `${path}: fehlt in Sitemap`);
-  for (const path of [...privatePaths, ...Object.keys(redirects), "/hochzeitsmappe/online"])
+  for (const path of [...privatePaths, ...Object.keys(redirects), "/hochzeitsmappe/online", "/danke-mappe"])
     assert(!paths.includes(path), `${path}: darf nicht in Sitemap stehen`);
   for (const entry of sitemap.matchAll(/<url>([\s\S]*?)<\/url>/g)) {
     const loc = entry[1].match(/<loc>(.*?)<\/loc>/)?.[1];
@@ -149,7 +149,7 @@ async function audit() {
   const { html: llms } = await document("/llms.txt");
   for (const path of ["/location", "/trauung", "/getting-ready", "/termin-buchen"])
     assert(llms.includes(`](${canonicalOrigin}${path})`), `${path}: fehlt in llms.txt`);
-  for (const path of [...privatePaths, ...Object.keys(redirects), "/hochzeitsmappe/online"])
+  for (const path of [...privatePaths, ...Object.keys(redirects), "/hochzeitsmappe/online", "/danke-mappe"])
     assert(!llms.includes(`](${canonicalOrigin}${path})`), `${path}: nichtöffentlicher Link in llms.txt`);
   assert(!/\d\s*(€|EUR)\b|\b(?:access_token|api_key|secret)\s*[:=]/i.test(llms), "Preise oder technische Zugangsdaten in llms.txt");
   const locationText = readable(pages.get("/location"));

@@ -13,7 +13,7 @@ type PageProps = {
 
 export function generateStaticParams() {
   return sitePages
-    .filter((page) => page.slug !== "hochzeitsmappe")
+    .filter((page) => !["hochzeitsmappe", "hochzeitslocation"].includes(page.slug))
     .map((page) => ({ slug: page.slug }));
 }
 

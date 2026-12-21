@@ -37,7 +37,7 @@ type BookingFunnelProps = {
   rangeDays: number;
   sourceLabel: string;
   stepMinutes: number;
-  onChangeAppointmentType: () => void;
+  onChangeAppointmentType?: () => void;
 };
 
 type BookingJourneyProps = {
@@ -259,7 +259,7 @@ export function BookingJourney({ email, phoneFlow, tourFlow }: BookingJourneyPro
           <span className="booking-entry-icon"><Phone aria-hidden="true" size={23} /></span>
           <span className="booking-entry-card-copy">
             <strong>Kurz kennenlernen</strong>
-            <small>30 Minuten telefonisch</small>
+            <small>{phoneFlow.durationMinutes} Minuten telefonisch</small>
             <span>Preise, freie Hochzeitstermine und eine persönliche Einschätzung – kompakt am Telefon.</span>
           </span>
           <span className="booking-entry-cta">Telefontermin wählen <ArrowRight aria-hidden="true" size={18} /></span>
@@ -659,10 +659,10 @@ export function BookingFunnel({
               <span>Weiter</span>
               <ArrowRight aria-hidden="true" size={18} />
             </button>
-            <button className="button secondary booking-back-button" onClick={onChangeAppointmentType} type="button">
+            {onChangeAppointmentType ? <button className="button secondary booking-back-button" onClick={onChangeAppointmentType} type="button">
               <ArrowLeft aria-hidden="true" size={15} />
               <span>Zurück zur Terminart</span>
-            </button>
+            </button> : null}
           </div>
         </div>
       ) : null}
