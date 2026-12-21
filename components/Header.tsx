@@ -19,6 +19,7 @@ export function Header({
   const isScrolledRef = useRef(false);
   const scrollFrameRef = useRef<number | null>(null);
   const isDornrose = pathname === "/hochzeitsmappe/online";
+  const isEditorial = ["/", "/location", "/trauung", "/getting-ready", "/uber-uns"].includes(pathname) || pathname.startsWith("/hochzeitsratgeber");
 
   useEffect(() => {
     if (isStatic) return;
@@ -54,7 +55,8 @@ export function Header({
     isStatic ? "site-header--static" : "",
     isScrolled ? "is-scrolled" : "",
     variant === "floating" ? "site-header--floating-layout" : "",
-    isDornrose ? "site-header--dornrose" : ""
+    isDornrose ? "site-header--dornrose" : "",
+    isEditorial ? "site-header--editorial" : ""
   ]
     .filter(Boolean)
     .join(" ");
@@ -66,6 +68,11 @@ export function Header({
       <Link className={brandClassName} href={pathname === "/hochzeitslocation" ? "#inhalt" : "/"} aria-label="Landgut Seebühne">
         <BrandLogo className={`brand-logo brand-logo-header brand-logo-header--${variant}`} decorative priority />
       </Link>
+      {isEditorial ? <nav className="editorial-nav" aria-label="Hauptnavigation">
+        <Link href="/location">Das Landgut</Link>
+        <Link href="/hochzeitsratgeber">Journal</Link>
+        <Link className="editorial-nav-cta" href="/termin-buchen">Besichtigung</Link>
+      </nav> : null}
     </header>
   );
 }

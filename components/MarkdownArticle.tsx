@@ -1,4 +1,6 @@
 import Link from "next/link";
+import { EditorialPhoto } from "@/components/EditorialPhoto";
+import type { ArticlePhotoStory } from "@/data/editorial-images";
 import { ArrowRight } from "lucide-react";
 import { Fragment, type ReactNode } from "react";
 import type { ArticleBlock } from "@/data/articles";
@@ -9,7 +11,7 @@ export type ArticleRelatedLink = {
   description: string;
 };
 
-export function ArticleMarkdown({ blocks }: { blocks: ArticleBlock[] }) {
+export function ArticleMarkdown({ blocks, photos }: { blocks: ArticleBlock[]; photos?: ArticlePhotoStory }) {
   const summaryIndex = blocks.findIndex((block) => block.type === "panel");
   const inlineCtaIndex = summaryIndex >= 0 ? summaryIndex : Math.min(2, blocks.length - 1);
 
@@ -17,6 +19,17 @@ export function ArticleMarkdown({ blocks }: { blocks: ArticleBlock[] }) {
     <div className="article-body">
       {blocks.map((block, index) => (
         <Fragment key={`${block.type}-${index}`}>
+          {block.type === "heading" ? photos?.sections
+            .filter((photo) => photo.beforeHeading === block.text)
+            .map((photo) => (
+              <EditorialPhoto
+                key={photo.beforeHeading}
+                image={photo.image}
+                caption={photo.caption}
+                className="article-inline-photo"
+                sizes="(max-width: 720px) 92vw, 850px"
+              />
+            )) : null}
           {renderBlock(block, index)}
           {index === inlineCtaIndex ? <ArticleInlineCta /> : null}
         </Fragment>

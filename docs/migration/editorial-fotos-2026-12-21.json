@@ -1,0 +1,232 @@
+[
+  {
+    "key": "friends",
+    "file": "braut-freundinnen-anstoessen.webp",
+    "original": "image7.jpg",
+    "slides": [
+      5
+    ],
+    "bytes": 223202,
+    "sourceSha256": "38504cf905533875ca705ec341f6315ef30de0e13f5bbc69a90fc7f41412f9b1"
+  },
+  {
+    "key": "groom",
+    "file": "getting-ready-braeutigam.webp",
+    "original": "image13.jpg",
+    "slides": [
+      9
+    ],
+    "bytes": 93492,
+    "sourceSha256": "27ec3fe11bfa44ed754d88c33c86c837a3767307008d477c037b96347a250ecd"
+  },
+  {
+    "key": "ready",
+    "file": "getting-ready-braut-styling.webp",
+    "original": "image18.jpg",
+    "slides": [
+      11
+    ],
+    "bytes": 107714,
+    "sourceSha256": "948d5d599e63119dd7548da67173a2f29ca3dce4c05029cab0c30fbe9454d0f9"
+  },
+  {
+    "key": "window",
+    "file": "braut-am-fenster.webp",
+    "original": "image22.jpg",
+    "slides": [
+      14
+    ],
+    "bytes": 78636,
+    "sourceSha256": "9cc95fd8f4a975d789d64f622abe7c38a44bce9a43628d7cd5f85fb21008e3fc"
+  },
+  {
+    "key": "firstLook",
+    "file": "first-look-im-garten.webp",
+    "original": "image29.jpg",
+    "slides": [
+      20
+    ],
+    "bytes": 214468,
+    "sourceSha256": "c6cdf616cb951b9b32ab993a989eb0f2479d20bd956eb933e6d1af1fe68bc25e"
+  },
+  {
+    "key": "walk",
+    "file": "brautpaar-spaziergang-garten.webp",
+    "original": "image37.jpg",
+    "slides": [
+      28
+    ],
+    "bytes": 460280,
+    "sourceSha256": "7f182c011e5b7d201192d183b582bdf33f4fb5b35a1de1f379424a4539e61dfa"
+  },
+  {
+    "key": "dock",
+    "file": "brautpaar-steg-weide.webp",
+    "original": "image42.jpg",
+    "slides": [
+      33
+    ],
+    "bytes": 635692,
+    "sourceSha256": "585759c7b435c966278ac1083094f46a3f2642249c16b48f79c9f4a25e36a1e1"
+  },
+  {
+    "key": "receptionSpace",
+    "file": "empfang-terrasse.webp",
+    "original": "image43.jpeg",
+    "slides": [
+      34
+    ],
+    "bytes": 392214,
+    "sourceSha256": "97c075d041d297f034c15d1111ef604431e9b49f0fcd7d33290772cb24611928"
+  },
+  {
+    "key": "drinks",
+    "file": "sektempfang-glaeser.webp",
+    "original": "image46.jpeg",
+    "slides": [
+      37
+    ],
+    "bytes": 119022,
+    "sourceSha256": "b118fe713bc00064cbde05ba64f945c3764c194a944cec708b3ff352a443fdeb"
+  },
+  {
+    "key": "ceremony",
+    "file": "freie-trauung-seeterrasse.webp",
+    "original": "image65.jpg",
+    "slides": [
+      54
+    ],
+    "bytes": 624926,
+    "sourceSha256": "98a507d74cece56631680efb0d09e0d41e35bc82ef7f30f03025cd239e81ca4d"
+  },
+  {
+    "key": "vows",
+    "file": "brautpaar-trauung-blumenbogen.webp",
+    "original": "image68.jpg",
+    "slides": [
+      57
+    ],
+    "bytes": 251568,
+    "sourceSha256": "4865f790e0fcb1f67bc503aa0af2379d3598f084d0b6b4188e476840cf7745cf"
+  },
+  {
+    "key": "kiss",
+    "file": "kuss-nach-dem-jawort.webp",
+    "original": "image71.jpg",
+    "slides": [
+      58
+    ],
+    "bytes": 289088,
+    "sourceSha256": "d8fbb6467b28a77facaf608fc3bd19e1df91aebedb149d2ebd67abd489d7e442"
+  },
+  {
+    "key": "justMarried",
+    "file": "brautpaar-nach-trauung.webp",
+    "original": "image74.jpg",
+    "slides": [
+      60
+    ],
+    "bytes": 323718,
+    "sourceSha256": "026476e691eca25cc6f0ce97c4c0ee2e3dd921891ac69d464461185bdbcaa80c"
+  },
+  {
+    "key": "toast",
+    "file": "braut-gaeste-sektempfang.webp",
+    "original": "image77.jpg",
+    "slides": [
+      63
+    ],
+    "bytes": 326886,
+    "sourceSha256": "5f3620ca3c15e11f735794b49efcbb53c01244980819d2df873b4987b831aad9"
+  },
+  {
+    "key": "terrace",
+    "file": "ueberdachte-seeterrasse.webp",
+    "original": "image82.jpeg",
+    "slides": [
+      68
+    ],
+    "bytes": 311778,
+    "sourceSha256": "a159a3eeac7a8647c6943cd6991dc60daf06c0428a51d538693772e98b71e93e"
+  },
+  {
+    "key": "pavilion",
+    "file": "pavillon-im-garten.webp",
+    "original": "image83.jpeg",
+    "slides": [
+      69
+    ],
+    "bytes": 409668,
+    "sourceSha256": "5a55fecdcb3205cf4f2d81f73f68eb72a4585406826237fd4f37a59254eacf6a"
+  },
+  {
+    "key": "dinner",
+    "file": "landhaus-hochzeitsdinner.webp",
+    "original": "image103.jpg",
+    "slides": [
+      88
+    ],
+    "bytes": 265242,
+    "sourceSha256": "a994c036d3a78e833aea2e63f2476ed93a975791d825ecc45a9a69a90fbbb83f"
+  },
+  {
+    "key": "table",
+    "file": "hochzeitstafel-landhaus.webp",
+    "original": "image104.jpg",
+    "slides": [
+      89
+    ],
+    "bytes": 184048,
+    "sourceSha256": "d3e849e158b49d4636e66ef27e8ac912e06c77cf2cab9b728e11787a6e3c220d"
+  },
+  {
+    "key": "catering",
+    "file": "buffet-landhaus.webp",
+    "original": "image109.jpg",
+    "slides": [
+      92
+    ],
+    "bytes": 319134,
+    "sourceSha256": "efb70397d838faf9f7a1c74f66f1822c35398991c88e3009bd171d2ac255ae95"
+  },
+  {
+    "key": "guests",
+    "file": "gaeste-beim-hochzeitsdinner.webp",
+    "original": "image118.jpg",
+    "slides": [
+      98
+    ],
+    "bytes": 213600,
+    "sourceSha256": "7f859fd485f613e42c846fe09f55ffac202c259e25d6920ff854eb94a10f6dde"
+  },
+  {
+    "key": "gardenGame",
+    "file": "gartenspiel-hochzeit.webp",
+    "original": "image120.jpg",
+    "slides": [
+      100
+    ],
+    "bytes": 354858,
+    "sourceSha256": "224c955ae0f02f8bd7e957e63bab14fd2aa97810f062f97af716eb17715989a4"
+  },
+  {
+    "key": "sunset",
+    "file": "brautpaar-abendlicht.webp",
+    "original": "image125.jpg",
+    "slides": [
+      105
+    ],
+    "bytes": 195190,
+    "sourceSha256": "ab320d9879aa95b41a6a643ffb03530f41881c8ab1d2a1506e6ee1dc41d02c59"
+  },
+  {
+    "key": "dance",
+    "file": "hochzeitstanz-landhaus.webp",
+    "original": "image134.jpg",
+    "slides": [
+      114
+    ],
+    "bytes": 265640,
+    "sourceSha256": "d393a4886e387875809ff6a656823029aa0db63fbdf27a73dc233d3215401443"
+  }
+]

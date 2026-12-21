@@ -1,3 +1,6 @@
+import { EditorialPageHero } from "@/components/EditorialPageHero";
+import { EditorialPhoto } from "@/components/EditorialPhoto";
+import { pagePhotoStories } from "@/data/editorial-images";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { CTASection, FAQ, SectionBand } from "@/components/PageSections";
@@ -50,15 +53,32 @@ export default async function DynamicPage({ params }: PageProps) {
           faq={page.faqs}
         />
       ) : null}
-      <Hero
-        eyebrow={page.heroEyebrow}
-        title={page.heroTitle}
-        text={page.heroText}
-        imageKey={page.imageKey}
-        primaryCta={page.primaryCta}
-        secondaryCta={page.secondaryCta}
-        allowDirectActions={page.slug === "termin-buchen"}
-      />
+      {pagePhotoStories[slug] ? (
+        <EditorialPageHero page={page} />
+      ) : (
+        <Hero
+          eyebrow={page.heroEyebrow}
+          title={page.heroTitle}
+          text={page.heroText}
+          imageKey={page.imageKey}
+          primaryCta={page.primaryCta}
+          secondaryCta={page.secondaryCta}
+          allowDirectActions={page.slug === "termin-buchen"}
+        />
+      )}
+      {pagePhotoStories[slug] ? (
+        <section className="editorial-page-gallery" aria-label="Einblicke auf dem Landgut">
+          {pagePhotoStories[slug].map((photo) => (
+            <EditorialPhoto
+              key={photo.image}
+              image={photo.image}
+              className={photo.image === "dance" ? "editorial-photo--landscape" : ""}
+              caption={photo.caption}
+              sizes="(max-width: 720px) 92vw, 30vw"
+            />
+          ))}
+        </section>
+      ) : null}
       {page.sections.map((section, index) => (
         <SectionBand
           section={section}

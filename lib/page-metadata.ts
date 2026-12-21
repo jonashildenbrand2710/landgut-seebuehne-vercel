@@ -16,7 +16,7 @@ export function defaultOpenGraphImage() {
   return {
     url: `${siteConfig.domain}${imageLibrary.hero.src}`,
     width: 1920,
-    height: 1277,
+    height: 1280,
     alt: imageLibrary.hero.alt
   };
 }

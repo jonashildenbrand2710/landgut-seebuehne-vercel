@@ -1,5 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { EditorialPhoto } from "@/components/EditorialPhoto";
+import { articlePhotoStories, editorialImages } from "@/data/editorial-images";
 import { notFound } from "next/navigation";
 import { ArrowLeft } from "lucide-react";
 import {
@@ -112,7 +114,8 @@ export async function generateMetadata({ params }: ArticlePageProps): Promise<Me
       type: "article",
       title: article.title,
       publishedTime: article.datePublished,
-      modifiedTime: article.dateModified
+      modifiedTime: article.dateModified,
+      images: articlePhotoStories[slug] ? [{ ...editorialImages[articlePhotoStories[slug].cover], url: editorialImages[articlePhotoStories[slug].cover].src }] : base.openGraph?.images
     }
   };
 }
@@ -122,6 +125,7 @@ export default async function ArticlePage({ params }: ArticlePageProps) {
   const article = getArticle(slug);
   if (!article) notFound();
   const relatedLinks = relatedLinksForArticle(article.slug);
+  const photos = articlePhotoStories[article.slug];
 
   return (
     <>
@@ -153,7 +157,8 @@ export default async function ArticlePage({ params }: ArticlePageProps) {
             ) : null}
           </div>
         </div>
-        <ArticleMarkdown blocks={article.blocks} />
+        {photos ? <EditorialPhoto image={photos.cover} caption={photos.caption} priority className="article-cover-photo" position={photos.cover === "ready" ? "50% 32%" : "50% 50%"} sizes="(max-width: 1100px) 94vw, 1100px" /> : null}
+        <ArticleMarkdown blocks={article.blocks} photos={photos} />
       </article>
       <ArticleRelatedLinks links={relatedLinks} />
       <ArticleFinalCta blocks={article.ctaBlocks} />

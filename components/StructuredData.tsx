@@ -1,3 +1,4 @@
+import { articlePhotoStories, editorialImages } from "@/data/editorial-images";
 import type { Article } from "@/data/articles";
 import { imageLibrary, siteConfig, venueFacts, type SitePage } from "@/data/site";
 
@@ -192,7 +193,7 @@ export function ArticleJsonLd({ article }: { article: Article }) {
       ...(article.dateModified ? { dateModified: article.dateModified } : {}),
       wordCount: article.wordCount,
       articleSection: article.pillar,
-      image: imageUrl(articleImage(article.pillar).src)
+      image: imageUrl(articlePhotoStories[article.slug] ? editorialImages[articlePhotoStories[article.slug].cover].src : articleImage(article.pillar).src)
     },
     {
       "@context": "https://schema.org",

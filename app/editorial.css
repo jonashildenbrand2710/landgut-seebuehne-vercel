@@ -1,0 +1,286 @@
+/* Dornrose Editorial: Creme, Salbei, Rosé. Echte Bilder, großzügiger Satz. */
+:root {
+  --on-brand-primary: #1c1d20;
+}
+body {
+  background: #f9f3e9;
+}
+.editorial-photo {
+  margin: 0;
+  min-width: 0;
+}
+.editorial-photo-frame {
+  position: relative;
+  overflow: hidden;
+  aspect-ratio: 3 / 2;
+  background: #e6e5db;
+}
+.editorial-photo-frame img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.editorial-photo figcaption {
+  color: #5b655e;
+  font-size: 0.73rem;
+  line-height: 1.65;
+  margin-top: 0.75rem;
+}
+.site-header--editorial {
+  justify-content: space-between;
+  background: #f9f3e9ed;
+  border-bottom: 1px solid #dcd7ca;
+  box-shadow: none;
+}
+.site-header--editorial.is-scrolled {
+  background: #f9f3e9f5;
+  box-shadow: 0 2px 12px #2f393408;
+}
+.site-header--editorial > .brand {
+  margin: 0;
+}
+.site-header--editorial .brand-logo-header {
+  width: 205px;
+}
+.editorial-nav {
+  display: flex;
+  align-items: center;
+  gap: 2rem;
+  font-size: 0.8rem;
+  font-weight: 400;
+}
+.editorial-nav a {
+  text-decoration: none;
+}
+.editorial-nav a:hover {
+  text-decoration: underline;
+  text-underline-offset: 0.3em;
+}
+.editorial-nav-cta {
+  border: 1px solid #8a9b8c;
+  padding: 0.65rem 1rem;
+}
+.article-page {
+  background: #fbfaf6;
+}
+.article-header h1 {
+  font-weight: 400;
+  font-size: clamp(2.6rem, 5vw, 4.5rem);
+  line-height: 1.08;
+  letter-spacing: -0.025em;
+}
+.article-header > a {
+  color: #405b4d;
+  font-weight: 500;
+}
+.article-meta span {
+  font-weight: 400;
+  border-radius: 0;
+  background: transparent;
+  padding-left: 0;
+  padding-right: 1rem;
+  border: 0;
+}
+.article-cover-photo {
+  width: min(1100px, calc(100% - 40px));
+  margin: 2.5rem auto 0;
+}
+.article-cover-photo .editorial-photo-frame {
+  aspect-ratio: 16 / 9;
+}
+.article-inline-photo {
+  margin-top: 3rem;
+  margin-bottom: 2rem;
+}
+.article-inline-photo .editorial-photo-frame {
+  aspect-ratio: 3 / 2;
+}
+.article-body h2 {
+  font-weight: 400;
+  font-size: clamp(2rem, 3vw, 2.8rem);
+  line-height: 1.15;
+}
+.article-body h3 {
+  font-weight: 400;
+  font-size: 1.9rem;
+}
+.article-body p,
+.article-body li {
+  color: #48554c;
+}
+.article-card-with-photo {
+  padding: 0 0 1.5rem;
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+  background: transparent;
+  overflow: hidden;
+}
+.article-card-with-photo > :not(.article-card-photo-link) {
+  margin-left: 0.3rem;
+  margin-right: 0.3rem;
+}
+.article-card-with-photo .article-card-photo-link {
+  display: block;
+  margin: 0 0 1.5rem;
+  transform: none;
+}
+.article-card-photo .editorial-photo-frame {
+  aspect-ratio: 4 / 3;
+}
+.article-card-with-photo h2,
+.article-card-with-photo h3 {
+  font-size: 2rem;
+  font-weight: 400;
+  line-height: 1.15;
+}
+.article-card-with-photo > span {
+  font-size: 0.9rem;
+  line-height: 1.7;
+}
+.article-card-with-photo > p {
+  font-size: 0.68rem;
+  font-weight: 500;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+.article-card-with-photo > a:last-child {
+  color: #405b4d;
+}
+.journal-section,
+.article-index-section {
+  background: #f9f3e9;
+}
+.journal-section h2 {
+  font-size: clamp(2.8rem, 4.5vw, 4rem);
+  font-weight: 400;
+}
+.ratgeber-hero {
+  background: #f0eee4;
+}
+.ratgeber-hero h1 {
+  font-size: clamp(3.2rem, 6vw, 5.5rem);
+  font-weight: 400;
+  line-height: 1.05;
+}
+.ratgeber-hero h1 em {
+  color: #547866;
+}
+.editorial-page-hero {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 5vw;
+  align-items: center;
+  max-width: 1440px;
+  margin: auto;
+  padding: 145px 5vw 4rem;
+}
+.editorial-page-hero h1 {
+  font-size: clamp(3rem, 4.8vw, 5rem);
+  font-weight: 400;
+  line-height: 1.05;
+}
+.editorial-page-hero p:not(.eyebrow) {
+  line-height: 1.8;
+  margin-bottom: 2rem;
+}
+.editorial-page-hero-image {
+  position: relative;
+  aspect-ratio: 4 / 5;
+  border-radius: 50% 50% 0 0 / 40% 40% 0 0;
+  overflow: hidden;
+}
+.editorial-page-hero-image img {
+  object-fit: cover;
+}
+.editorial-page-gallery {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.5rem;
+  max-width: 1440px;
+  padding: 1rem 5vw 4rem;
+  margin: auto;
+}
+.editorial-page-gallery .editorial-photo-frame {
+  aspect-ratio: 4 / 5;
+}
+@media (max-width: 720px) {
+  .site-header--editorial {
+    gap: 0.75rem;
+    padding: 14px 18px;
+    min-height: 76px;
+  }
+  .site-header--editorial .brand-logo-header {
+    width: 150px;
+  }
+  .editorial-nav {
+    gap: 0.85rem;
+    font-size: 0.73rem;
+  }
+  .editorial-nav a:first-child {
+    display: none;
+  }
+  .editorial-nav-cta {
+    padding: 0.6rem 0.65rem;
+  }
+  .article-page {
+    padding-top: 120px;
+  }
+  .article-cover-photo .editorial-photo-frame {
+    aspect-ratio: 4 / 3;
+  }
+  .article-body {
+    margin-top: 2rem;
+  }
+  .editorial-page-hero {
+    grid-template-columns: 1fr;
+    gap: 2rem;
+    padding: 115px 1.25rem 2rem;
+  }
+  .editorial-page-hero-image {
+    aspect-ratio: 1;
+  }
+  .editorial-page-gallery {
+    grid-template-columns: 1fr;
+    gap: 2rem;
+    padding: 1rem 1.25rem 3rem;
+  }
+  .editorial-page-gallery .editorial-photo-frame {
+    aspect-ratio: 4 / 3;
+  }
+}
+/* Die Fotokarten lösen die bisherigen dekorativen Kartenflächen ab. */
+body:has(.site-header--editorial) .article-card-with-photo {
+  background: transparent;
+  border-radius: 0;
+}
+.article-card-with-photo .article-card-photo-link {
+  width: 100%;
+}
+.editorial-page-gallery .editorial-photo--landscape .editorial-photo-frame {
+  aspect-ratio: 3 / 2;
+}
+
+.article-inline-photo.editorial-photo--portrait {
+  max-width: 520px;
+  margin-inline: auto;
+}
+.article-inline-photo.editorial-photo--portrait .editorial-photo-frame {
+  aspect-ratio: auto;
+}
+.article-inline-photo.editorial-photo--portrait img {
+  height: auto;
+}
+@media (max-width: 380px) {
+  .site-header--editorial .brand-logo-header {
+    width: 120px;
+  }
+  .editorial-nav {
+    gap: 0.6rem;
+    font-size: 0.7rem;
+  }
+  .editorial-nav-cta {
+    padding-inline: 0.5rem;
+  }
+}
