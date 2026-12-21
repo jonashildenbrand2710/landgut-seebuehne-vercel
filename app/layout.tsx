@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Inclusive_Sans, Noto_Serif_Georgian } from "next/font/google";
+import { Inclusive_Sans, Instrument_Serif } from "next/font/google";
 import { ConsentBanner } from "@/components/ConsentBanner";
 import { Footer } from "@/components/Footer";
 import { FunnelFooter } from "@/components/FunnelFooter";
@@ -14,6 +14,7 @@ import { TikTokPixel } from "@/components/TikTokPixel";
 import { imageLibrary, siteConfig } from "@/data/site";
 import { CONSENT_STORAGE_KEY } from "@/lib/consent";
 import "./globals.css";
+import "./editorial.css";
 
 const inclusiveSans = Inclusive_Sans({
   subsets: ["latin"],
@@ -21,7 +22,9 @@ const inclusiveSans = Inclusive_Sans({
   display: "swap"
 });
 
-const notoSerif = Noto_Serif_Georgian({
+const editorialSerif = Instrument_Serif({
+  weight: "400",
+  style: ["normal", "italic"],
   subsets: ["latin"],
   variable: "--font-serif",
   display: "swap"
@@ -56,7 +59,7 @@ export const metadata: Metadata = {
       {
         url: `${siteConfig.domain}${imageLibrary.hero.src}`,
         width: 1920,
-        height: 1277,
+        height: 1280,
         alt: imageLibrary.hero.alt
       }
     ]
@@ -74,7 +77,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
   return (
     <html
       lang="de"
-      className={`${inclusiveSans.variable} ${notoSerif.variable}`}
+      className={`${inclusiveSans.variable} ${editorialSerif.variable}`}
       suppressHydrationWarning
     >
       <head>

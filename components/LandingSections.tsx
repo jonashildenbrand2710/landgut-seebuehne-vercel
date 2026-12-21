@@ -1,3 +1,5 @@
+import { EditorialPhoto } from "@/components/EditorialPhoto";
+import { articlePhotoStories } from "@/data/editorial-images";
 import Image from "next/image";
 import Link from "next/link";
 import {
@@ -545,7 +547,7 @@ export function MiniGallery() {
 }
 
 export function JournalTeaser() {
-  const featured = articles.slice(0, 3);
+  const featured = ["freie-trauung-am-see", "hochzeitslocation-besichtigen-fragen", "plan-b-regen-gartenhochzeit"].flatMap((slug) => articles.filter((article) => article.slug === slug));
 
   return (
     <section className="section-band journal-section">
@@ -563,7 +565,8 @@ export function JournalTeaser() {
         </div>
         <div className="article-grid journal-grid">
           {featured.map((article) => (
-            <article className="article-card" key={article.slug}>
+            <article className="article-card article-card-with-photo" key={article.slug}>
+                {articlePhotoStories[article.slug] ? <Link className="article-card-photo-link" href={`/hochzeitsratgeber/${article.slug}`} aria-label={article.title}><EditorialPhoto image={articlePhotoStories[article.slug].cover} className="article-card-photo" sizes="(max-width: 720px) 92vw, 33vw" position={articlePhotoStories[article.slug].cover === "ready" ? "50% 30%" : "50% 50%"} /></Link> : null}
               <p>{article.pillar}</p>
               <h3>{article.title}</h3>
               <span>{article.description}</span>

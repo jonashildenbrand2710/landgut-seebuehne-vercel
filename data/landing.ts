@@ -123,8 +123,8 @@ export const landingPromises = [
 
 export const landingBundles = [
   {
-    title: "Tiny Wedding",
-    kicker: "Klein, aber oho – für eure 15-35 liebsten Menschen",
+    title: "Kleine Hochzeit",
+    kicker: "Im kleinen Kreis – mit 30–35 Lieblingsmenschen",
     text: "Qualität statt Quantität (Sonntags-Donnerstags buchbar)",
     points: [
       "Privater Seezugang - nur für eure kleine Gruppe",
@@ -397,13 +397,14 @@ export const landingGallery = [
 ] satisfies LandingGalleryItem[];
 
 export const landingFaq = [
+  { question: "Wie viele Gäste können mit uns feiern?", answer: "Auf der Seebühne feiern wir Hochzeiten mit 30 bis 130 Gästen. Auch eine kleinere Hochzeit startet bei uns mit mindestens 30 Gästen." },
   {
     question: "Was ist der sinnvollste erste Schritt?",
     answer:
       "Bucht direkt einen freien Besichtigungstermin. Vor Ort erlebt ihr das Landgut und wir klären Datum, Gästezahl, Tagesgefühl und eure offenen Fragen persönlich."
   },
   {
-    question: "Warum steht die Hochzeitsmappe so früh auf der Seite?",
+    question: "Was finden wir in der Hochzeitsmappe?",
     answer:
       "Sie ist ein guter Einstieg, wenn ihr den Ort, den Ablauf und typische Fragen erst einmal sortieren möchtet."
   },
@@ -413,7 +414,7 @@ export const landingFaq = [
       "Eine freie Trauung am See oder auf dem Gelände ist möglich. Wichtig ist, dass der Platz auch Wege, Technik, Wetter und Gästekomfort mitträgt."
   },
   {
-    question: "Werden Preise öffentlich genannt?",
+    question: "Wie erfahren wir, was unsere Hochzeit kostet?",
     answer:
       "Konkrete Preis-, Paket- und Vertragsdetails werden bewusst persönlich geklärt, weil Datum, Gästezahl und Leistungsrahmen entscheidend sind."
   }

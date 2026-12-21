@@ -1,3 +1,5 @@
+import { EditorialPhoto } from "@/components/EditorialPhoto";
+import { articlePhotoStories } from "@/data/editorial-images";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
@@ -27,10 +29,10 @@ export default function RatgeberIndexPage() {
       <section className="subpage-hero ratgeber-hero">
         <div className="section-inner">
           <p className="eyebrow dark">Hochzeits-Journal</p>
-          <h1>Antworten aus der Perspektive einer erfahrenen Hochzeitslocation.</h1>
+          <h1>Ein gutes Gefühl.<br /><em>Ein klarer Plan.</em></h1>
           <p>
-            Keine beliebigen Hochzeitstipps, sondern Orientierung zu Entscheidungen,
-            die euren Ort, euren Ablauf und das Gefühl am Tag wirklich betreffen.
+            Gedanken, Erfahrungen und echte Einblicke vom Landgut. Für die Entscheidungen,
+            die euren Hochzeitstag leichter machen.
           </p>
         </div>
       </section>
@@ -38,7 +40,8 @@ export default function RatgeberIndexPage() {
         <div className="section-inner">
           <div className="article-grid">
             {articles.map((article) => (
-              <article className="article-card" key={article.slug}>
+              <article className="article-card article-card-with-photo" key={article.slug}>
+                {articlePhotoStories[article.slug] ? <Link className="article-card-photo-link" href={`/hochzeitsratgeber/${article.slug}`} aria-label={article.title}><EditorialPhoto image={articlePhotoStories[article.slug].cover} className="article-card-photo" sizes="(max-width: 720px) 92vw, 33vw" position={articlePhotoStories[article.slug].cover === "ready" ? "50% 30%" : "50% 50%"} /></Link> : null}
                 <p>{article.pillar}</p>
                 <h2>{article.title}</h2>
                 <span>{article.description}</span>
